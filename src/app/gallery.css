@@ -6,8 +6,8 @@
 .slide img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .slide:focus-visible { outline-offset: -5px; border-radius: 16px; }
 
-.arrow { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); cursor: pointer; }
-.arrow:hover { background: var(--navy); }
+.arrow { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--navy); cursor: pointer; }
+.arrow:hover { background: #2b4590; }
 .arrow::before { content: ''; width: 11px; height: 11px; border: solid #fff; border-width: 3px 3px 0 0; rotate: 45deg; translate: -2px 0; }
 .arrow.prev::before { rotate: 225deg; translate: 2px 0; }
 .stage .arrow { position: absolute; top: calc(50% - 22px); }

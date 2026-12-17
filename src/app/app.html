@@ -46,7 +46,7 @@
 <main>
   <section id="cases">
     <div class="band head">
-      <h2>{{ lang.t(ui.navCases) }}</h2>
+      <h2>{{ lang.t(ui.casesTitle) }}</h2>
       <p>{{ lang.t(ui.casesNote) }}</p>
     </div>
     @for (c of cases; track c.id) {
@@ -168,3 +168,5 @@
   <p>{{ lang.t(ui.contactText) }}</p>
   <app-social />
 </footer>
+
+<a class="to-top" href="#top" [class.show]="scrolled()" [attr.aria-label]="lang.t(ui.toTop)" [title]="lang.t(ui.toTop)"></a>

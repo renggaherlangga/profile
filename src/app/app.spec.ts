@@ -57,6 +57,22 @@ describe('App', () => {
     expect(cv()).toBe(profile.cv?.en);
   });
 
+  it('tombol kembali ke atas muncul setelah halaman digulir', async () => {
+    const { fixture, page } = await render();
+    const shown = () => page.querySelector('a.to-top[href="#top"]')!.classList.contains('show');
+    const scrollTo = async (y: number) => {
+      vi.spyOn(window, 'scrollY', 'get').mockReturnValue(y);
+      window.dispatchEvent(new Event('scroll'));
+      await fixture.whenStable();
+    };
+    expect(shown()).toBe(false);
+    await scrollTo(window.innerHeight);
+    expect(shown()).toBe(true);
+    await scrollTo(0);
+    expect(shown()).toBe(false);
+    vi.restoreAllMocks();
+  });
+
   it('setiap tautan di dalam halaman punya tujuan', async () => {
     const { page } = await render();
     const links = [...page.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];

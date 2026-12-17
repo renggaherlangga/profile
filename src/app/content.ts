@@ -48,8 +48,10 @@ export const profile = {
 };
 
 export const ui = {
-  skip: { id: "Langsung ke studi kasus", en: "Skip to case studies" },
-  navCases: { id: "Studi kasus", en: "Case studies" },
+  skip: { id: "Langsung ke proyek", en: "Skip to projects" },
+  toTop: { id: "Kembali ke atas", en: "Back to top" },
+  navCases: { id: "Proyek", en: "Projects" },
+  casesTitle: { id: "Proyek pilihan", en: "Selected projects" },
   navExperience: { id: "Pengalaman", en: "Experience" },
   navContact: { id: "Kontak", en: "Contact" },
   headline: {
@@ -60,7 +62,7 @@ export const ui = {
     id: "Saya sudah sekitar 8 tahun bekerja di bidang teknologi informasi. Awalnya di perusahaan pengembang perangkat lunak dan konsultan IT, membuat aplikasi sesuai kebutuhan klien. Sekarang saya mengembangkan aplikasi kasir (POS) untuk UMKM di ESB. Saya menyukai tantangan dan hal baru, dan terbuka untuk peluang baru.",
     en: "I have worked in information technology for about 8 years. I started at a software development and IT consulting company, building custom applications for clients. Now I develop point-of-sale (POS) apps for small businesses at ESB. I enjoy challenges and learning new things, and I am open to new opportunities.",
   },
-  ctaCases: { id: "Lihat studi kasus", en: "See case studies" },
+  ctaCases: { id: "Lihat proyek", en: "See projects" },
   ctaCv: { id: "Unduh CV", en: "Download CV" },
   receiptTotal: { id: "Total", en: "Total" },
   receiptCount: { id: "proyek", en: "projects" },
