@@ -37,7 +37,7 @@ export const profile = {
   whatsapp: "6281210115161" as string | null,
   // Isi alamat lengkapnya, misalnya 'https://github.com/nama-anda'. Selama null, ikonnya tidak
   // muncul di hasil build.
-  github: null as string | null,
+  github: "https://github.com/renggaherlangga" as string | null,
   linkedin: "https://www.linkedin.com/in/renggaherlangga" as string | null,
   // File PDF di folder public/, satu per bahasa. Isi null untuk menyembunyikan tombolnya.
   // Pakai versi tanpa nomor telepon, karena siapa pun bisa mengunduhnya.
