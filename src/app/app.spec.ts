@@ -3,7 +3,7 @@ import { App } from './app';
 import { cases, profile, ui } from './content';
 
 describe('App', () => {
-  beforeEach(() => localStorage.setItem('portfolio-lang', 'id'));
+  beforeEach(() => localStorage.setItem('portfolio-language', 'id'));
   afterEach(() => localStorage.clear());
 
   async function render() {
@@ -27,13 +27,20 @@ describe('App', () => {
     }
   });
 
+  it('memakai bahasa Inggris kalau pengunjung belum memilih', async () => {
+    localStorage.clear();
+    const { page } = await render();
+    expect(page.querySelector('h1')?.textContent).toContain(ui.headline.en);
+    expect(document.documentElement.lang).toBe('en');
+  });
+
   it('mengganti bahasa dan menyimpan pilihannya', async () => {
     const { fixture, page } = await render();
     page.querySelector<HTMLButtonElement>('button[aria-label="English"]')!.click();
     await fixture.whenStable();
     expect(page.querySelector('h1')?.textContent).toContain(ui.headline.en);
     expect(document.documentElement.lang).toBe('en');
-    expect(localStorage.getItem('portfolio-lang')).toBe('en');
+    expect(localStorage.getItem('portfolio-language')).toBe('en');
   });
 
   it('ikon WhatsApp membuka nomor yang benar', async () => {

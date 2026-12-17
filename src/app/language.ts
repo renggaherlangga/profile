@@ -1,7 +1,7 @@
 import { Injectable, effect, signal } from '@angular/core';
 import { Lang, Text } from './content';
 
-const KEY = 'portfolio-lang';
+const KEY = 'portfolio-language';
 
 @Injectable({ providedIn: 'root' })
 export class Language {
@@ -24,12 +24,13 @@ export class Language {
   }
 }
 
+/** Pilihan pengunjung kalau ada, selain itu Inggris. */
 function initialLang(): Lang {
   try {
     const saved = localStorage.getItem(KEY);
     if (saved === 'id' || saved === 'en') return saved;
   } catch {
-    // Lanjut ke bahasa browser.
+    // Lanjut ke bahasa awal.
   }
-  return navigator.language.toLowerCase().startsWith('id') ? 'id' : 'en';
+  return 'en';
 }

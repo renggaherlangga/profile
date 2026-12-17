@@ -1,6 +1,6 @@
 # Portofolio Rengga Herlangga
 
-Website portofolio satu halaman, dibuat dengan Angular 21. Tersedia dalam bahasa Indonesia dan Inggris.
+Website portofolio satu halaman, dibuat dengan Angular 21. Tersedia dalam bahasa Inggris (bahasa awal) dan Indonesia.
 
 ## Menjalankan
 
