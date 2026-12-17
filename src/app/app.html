@@ -1,0 +1,170 @@
+<a class="skip" href="#cases">{{ lang.t(ui.skip) }}</a>
+
+<header class="hero" id="top">
+  <nav>
+    <a class="name" href="#top">{{ profile.name }}</a>
+    <div class="links">
+      <a href="#cases">{{ lang.t(ui.navCases) }}</a>
+      <a href="#experience">{{ lang.t(ui.navExperience) }}</a>
+      <a href="#contact">{{ lang.t(ui.navContact) }}</a>
+    </div>
+    <div class="langs" role="group" aria-label="Bahasa / Language">
+      @for (l of langs; track l.code) {
+        <button
+          type="button"
+          [attr.aria-pressed]="lang.current() === l.code"
+          [attr.aria-label]="l.name"
+          (click)="lang.current.set(l.code)"
+        >
+          {{ l.label }}
+        </button>
+      }
+    </div>
+  </nav>
+  <div class="opening">
+    <div class="pitch">
+      <div class="who">
+        <img [src]="profile.photo" [alt]="profile.name" width="104" height="104" />
+        <div>
+          <p class="me">{{ profile.job }}</p>
+          <app-social />
+        </div>
+      </div>
+      <h1>{{ lang.t(ui.headline) }}</h1>
+      <p>{{ lang.t(ui.intro) }}</p>
+      <p class="actions">
+        <a class="btn" href="#cases">{{ lang.t(ui.ctaCases) }}</a>
+        @if (profile.cv; as cv) {
+          <a class="btn ghost" [href]="lang.t(cv)" download>{{ lang.t(ui.ctaCv) }}</a>
+        }
+      </p>
+    </div>
+    <app-receipt />
+  </div>
+</header>
+
+<main>
+  <section id="cases">
+    <div class="band head">
+      <h2>{{ lang.t(ui.navCases) }}</h2>
+      <p>{{ lang.t(ui.casesNote) }}</p>
+    </div>
+    @for (c of cases; track c.id) {
+      <article [id]="c.id" class="band">
+        <div class="case">
+          <header>
+            <p class="product">{{ c.name }}</p>
+            <h3>{{ lang.t(c.title) }}</h3>
+            <ul class="tags">
+              @for (s of c.stack; track s) {
+                <li>{{ s }}</li>
+              }
+            </ul>
+            <app-gallery [name]="c.name" [images]="c.images" />
+          </header>
+          <div class="brief">
+            <div>
+              <h4>{{ lang.t(ui.about) }}</h4>
+              <p>{{ lang.t(c.about) }}</p>
+            </div>
+            <div>
+              <h4>{{ lang.t(ui.problem) }}</h4>
+              <p>{{ lang.t(c.problem) }}</p>
+            </div>
+            <div>
+              <h4>{{ lang.t(ui.role) }}</h4>
+              <p>{{ lang.t(c.role) }}</p>
+            </div>
+          </div>
+          @if (c.flow; as flow) {
+            <div class="wide">
+              <h4>{{ lang.t(ui.flow) }}</h4>
+              <ol class="flow" [class.branch]="c.id === 'migration'">
+                @for (f of flow; track $index) {
+                  <li>
+                    <strong>{{ lang.t(f.name) }}</strong>
+                    <span>{{ lang.t(f.note) }}</span>
+                  </li>
+                }
+              </ol>
+            </div>
+          }
+          <div>
+            <h4>{{ lang.t(ui.work) }}</h4>
+            <ul class="work">
+              @for (w of c.work; track $index) {
+                <li>{{ lang.t(w) }}</li>
+              }
+            </ul>
+          </div>
+          <div>
+            <h4>{{ lang.t(ui.challenge) }}</h4>
+            <p>{{ lang.t(c.challenge) }}</p>
+            @if (c.link; as link) {
+              <p class="more">
+                <a class="text" [href]="link.url" target="_blank" rel="noopener">{{ lang.t(link.label) }}</a>
+              </p>
+            }
+          </div>
+        </div>
+      </article>
+    }
+  </section>
+
+  <section class="band others">
+    <h2>{{ lang.t(ui.otherTitle) }}</h2>
+    <dl>
+      @for (o of others; track $index) {
+        <div>
+          <dt>{{ lang.t(o.name) }}</dt>
+          <dd>{{ lang.t(o.text) }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+
+  <section id="experience" class="band about">
+    <div>
+      <h2>{{ lang.t(ui.navExperience) }}</h2>
+      <ol class="jobs">
+        @for (e of experience; track $index) {
+          <li>
+            <h3>{{ e.job }}</h3>
+            <p class="when">{{ e.company }}<br />{{ lang.t(e.period) }}</p>
+            <ul class="work">
+              @for (p of e.points; track $index) {
+                <li>{{ lang.t(p) }}</li>
+              }
+            </ul>
+          </li>
+        }
+      </ol>
+    </div>
+    <div>
+      <h2>{{ lang.t(ui.skillsTitle) }}</h2>
+      <dl class="skills">
+        @for (s of skills; track $index) {
+          <div>
+            <dt>{{ lang.t(s.name) }}</dt>
+            <dd>{{ s.items.join(', ') }}</dd>
+          </div>
+        }
+      </dl>
+      <h2 class="second">{{ lang.t(ui.educationTitle) }}</h2>
+      <ol class="jobs">
+        @for (e of education; track $index) {
+          <li>
+            <h3>{{ lang.t(e.degree) }}</h3>
+            <p class="when">{{ e.school }}<br />{{ e.period }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="band contact">
+  <h2>{{ lang.t(ui.contactTitle) }}</h2>
+  <p>{{ lang.t(ui.contactText) }}</p>
+  <app-social />
+</footer>

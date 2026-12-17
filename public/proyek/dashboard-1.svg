@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="1600" height="900" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><rect width="480" height="270" fill="#ffc21a" />
+<path d="M84 270V58h340v212z" fill="#d99a00" />
+<rect x="70" y="44" width="340" height="240" rx="12" fill="#fffefa" />
+<path d="M70 56a12 12 0 0 1 12-12h62v226H70z" fill="#172a5e" />
+<circle cx="92" cy="68" r="8" fill="#ffc21a" />
+<g fill="#8fa0ff"><rect x="86" y="94" width="42" height="7" rx="3.5" /><rect x="86" y="140" width="36" height="7" rx="3.5" /><rect x="86" y="163" width="44" height="7" rx="3.5" /><rect x="86" y="186" width="32" height="7" rx="3.5" /></g>
+<rect x="80" y="111" width="54" height="18" rx="6" fill="#fff" /><rect x="86" y="117" width="38" height="6" rx="3" fill="#172a5e" />
+<g fill="#e9ecff"><rect x="160" y="62" width="72" height="44" rx="7" /><rect x="242" y="62" width="72" height="44" rx="7" /><rect x="324" y="62" width="72" height="44" rx="7" /></g>
+<g fill="#17151a" font-size="15" font-weight="700"><text x="170" y="97">128</text><text x="252" y="97">42</text><text x="334" y="97">7</text></g>
+<g fill="#7d84b5"><rect x="170" y="71" width="34" height="5" rx="2.5" /><rect x="252" y="71" width="28" height="5" rx="2.5" /><rect x="334" y="71" width="38" height="5" rx="2.5" /></g>
+<path d="M160 252h236" stroke="#cfccd4" stroke-width="2" />
+<g fill="#172a5e"><rect x="170" y="200" width="22" height="51" rx="3" /><rect x="204" y="178" width="22" height="73" rx="3" /><rect x="238" y="190" width="22" height="61" rx="3" /><rect x="272" y="156" width="22" height="95" rx="3" /><rect x="340" y="166" width="22" height="85" rx="3" /></g>
+<rect x="306" y="132" width="22" height="119" rx="3" fill="#ffc21a" /></svg>
